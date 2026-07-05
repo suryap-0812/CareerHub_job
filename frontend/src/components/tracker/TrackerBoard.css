@@ -1,0 +1,33 @@
+.tracker-board-scroll-container {
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+/* Custom scrollbar for board */
+.tracker-board-scroll-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.tracker-board-scroll-container::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: var(--radius-full);
+}
+
+.tracker-board-scroll-container::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-full);
+}
+
+.tracker-board-scroll-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 108, 255, 0.2);
+}
+
+.tracker-board {
+  display: flex;
+  gap: var(--space-6);
+  padding: var(--space-2) 0;
+  min-height: calc(100vh - 270px);
+  width: max-content; /* Ensure columns maintain size */
+}

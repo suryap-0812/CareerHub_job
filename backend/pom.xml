@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- 
+        Parent POM: Spring Boot Starter Parent
+        This gives us dependency management (no need to specify versions for Spring libs),
+        sensible defaults for plugins, and auto-configuration support.
+    -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.3.1</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.careerhub</groupId>
+    <artifactId>careerhub-backend</artifactId>
+    <version>1.0.0</version>
+    <name>CareerHub</name>
+    <description>CareerHub - Internship and Job Aggregation Platform</description>
+
+    <properties>
+        <java.version>17</java.version>
+        <jjwt.version>0.12.5</jjwt.version>
+        <lombok.version>1.18.40</lombok.version>
+    </properties>
+
+    <dependencies>
+        <!-- 
+            ============================
+            CORE WEB & REST API
+            ============================
+            spring-boot-starter-web: Embedded Tomcat, Spring MVC, Jackson JSON.
+            This is the foundation for all our REST controllers.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- 
+            ============================
+            DATA ACCESS (JPA + PostgreSQL)
+            ============================
+            spring-boot-starter-data-jpa: Hibernate ORM + Spring Data repositories.
+            Gives us @Entity, @Repository, JpaRepository<T, ID> — we write interfaces, 
+            Spring generates the SQL. This is our Repository Pattern implementation.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+
+        <!-- PostgreSQL JDBC driver — connects JPA to our Postgres instance -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- 
+            ============================
+            DATABASE MIGRATIONS (Flyway)
+            ============================
+            Flyway: Version-controlled database migrations.
+            Instead of manually running ALTER TABLE, we write numbered SQL files
+            (V1__create_users.sql, V2__create_jobs.sql) and Flyway applies them
+            in order, tracking which have been applied. This is CRITICAL for
+            team collaboration and production deployments.
+        -->
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-database-postgresql</artifactId>
+        </dependency>
+
+        <!-- 
+            ============================
+            SECURITY (JWT Authentication)
+            ============================
+            spring-boot-starter-security: Authentication/authorization framework.
+            We'll customize it to use stateless JWT instead of session-based auth.
+            
+            jjwt: JSON Web Token library for creating and parsing JWTs.
+            We use 3 artifacts: API (interfaces), Impl (core), Jackson (JSON binding).
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-api</artifactId>
+            <version>${jjwt.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-impl</artifactId>
+            <version>${jjwt.version}</version>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-jackson</artifactId>
+            <version>${jjwt.version}</version>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- 
+            ============================
+            VALIDATION
+            ============================
+            Bean Validation (Jakarta): @NotBlank, @Email, @Size, @Valid.
+            Declarative input validation on DTOs — Spring automatically 
+            returns 400 Bad Request with field-level error messages.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <!-- 
+            ============================
+            EMAIL (Notifications)
+            ============================
+            spring-boot-starter-mail: JavaMailSender for sending emails.
+            We'll configure it with Gmail SMTP for real notification delivery.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-mail</artifactId>
+        </dependency>
+
+        <!-- 
+            ============================
+            MONITORING (Actuator)
+            ============================
+            Exposes /actuator/health, /actuator/metrics, /actuator/info.
+            In production, Prometheus scrapes these endpoints for Grafana dashboards.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
+        <!-- 
+            ============================
+            WEB SCRAPING
+            ============================
+            Jsoup: HTML parser for scraping career pages.
+            Lightweight, CSS-selector-based extraction — perfect for 
+            parsing structured HTML from career portals.
+        -->
+        <dependency>
+            <groupId>org.jsoup</groupId>
+            <artifactId>jsoup</artifactId>
+            <version>1.17.2</version>
+        </dependency>
+
+        <!-- 
+            ============================
+            DEVELOPER PRODUCTIVITY
+            ============================
+            Lombok: Generates boilerplate code (@Getter, @Setter, @Builder, @NoArgsConstructor)
+            at compile time. Keeps entity and DTO classes clean and readable.
+        -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>${lombok.version}</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- 
+            ============================
+            TESTING
+            ============================
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <configuration>
+                    <source>${java.version}</source>
+                    <target>${java.version}</target>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

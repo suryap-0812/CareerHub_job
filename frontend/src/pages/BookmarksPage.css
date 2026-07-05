@@ -1,0 +1,103 @@
+.bookmarks-page {
+  position: relative;
+  padding-top: calc(var(--navbar-height) + var(--space-8));
+  padding-bottom: var(--space-16);
+  min-height: 100vh;
+  background: var(--bg-dark);
+  overflow: hidden;
+}
+
+.collection-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.tab-btn {
+  padding: var(--space-2) var(--space-4);
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  font-weight: var(--font-medium);
+  font-size: var(--font-sm);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast) ease;
+}
+
+.tab-btn:hover {
+  color: var(--text-light);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.tab-btn.active {
+  color: var(--primary-light);
+  background: rgba(100, 108, 255, 0.1);
+  border-color: rgba(100, 108, 255, 0.2);
+}
+
+.bookmarks-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+}
+
+.bookmarks-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.bookmark-card-wrapper {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Override JobCard style if it is placed inside wrapper */
+.bookmark-job-details {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.bookmark-job-details > div {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.bookmark-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-3) var(--space-6);
+  background: rgba(255, 255, 255, 0.01);
+  font-size: var(--font-sm);
+}
+
+.bookmark-collection-badge {
+  color: var(--text-muted);
+  font-size: var(--font-xs);
+  background: rgba(255, 255, 255, 0.04);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-md);
+}
+
+.remove-bookmark-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--danger-light);
+  background: transparent;
+  border: none;
+  font-weight: var(--font-semibold);
+  cursor: pointer;
+  transition: opacity var(--transition-fast) ease;
+}
+
+.remove-bookmark-btn:hover {
+  opacity: 0.8;
+}

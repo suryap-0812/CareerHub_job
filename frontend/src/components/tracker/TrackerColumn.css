@@ -1,0 +1,102 @@
+.tracker-column {
+  display: flex;
+  flex-direction: column;
+  background: rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: var(--radius-xl);
+  min-width: 280px;
+  max-width: 320px;
+  height: 100%;
+  max-height: calc(100vh - 250px);
+  padding: var(--space-4);
+  flex-shrink: 0;
+}
+
+.tracker-column-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.tracker-column-title-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.column-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.column-title {
+  font-size: var(--font-sm);
+  font-weight: var(--font-bold);
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+
+.column-count-badge {
+  font-size: var(--font-xs);
+  font-weight: var(--font-bold);
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 2px 6px;
+  border-radius: var(--radius-full);
+}
+
+/* Dots matching status colors */
+.tracker-column.status-wishlist .column-dot { background: var(--text-muted); }
+.tracker-column.status-applied .column-dot { background: var(--primary-light); }
+.tracker-column.status-assessment .column-dot { background: #f39c12; }
+.tracker-column.status-interview .column-dot { background: #9b59b6; }
+.tracker-column.status-offer .column-dot { background: var(--success-light); }
+.tracker-column.status-rejected .column-dot { background: var(--danger-light); }
+.tracker-column.status-withdrawn .column-dot { background: #7f8c8d; }
+
+.tracker-column-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  flex: 1;
+  padding-right: 4px;
+}
+
+/* Custom scrollbar for cards column */
+.tracker-column-cards::-webkit-scrollbar {
+  width: 4px;
+}
+
+.tracker-column-cards::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.tracker-column-cards::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-full);
+}
+
+.tracker-column-cards::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.column-empty-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  color: var(--text-muted);
+  font-size: var(--font-xs);
+  font-style: italic;
+  text-align: center;
+}

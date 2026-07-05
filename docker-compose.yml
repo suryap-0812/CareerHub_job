@@ -1,0 +1,61 @@
+# ============================================================
+# CareerHub — Docker Compose (Development)
+# ============================================================
+# SYSTEM DESIGN NOTE:
+# This file orchestrates our development infrastructure.
+# 
+# Why Docker Compose?
+# - Reproducible environment across all developer machines
+# - One command to start everything: `docker compose up -d`
+# - No "works on my machine" issues
+# - Easy to add services (Redis, Elasticsearch) later
+#
+# For production, we'll have docker-compose.prod.yml with
+# the Spring Boot and React containers included.
+# ============================================================
+
+services:
+  # ---- PostgreSQL Database ----
+  # Why PostgreSQL over MySQL?
+  # 1. Full-text search (tsvector + GIN) — saves us from needing Elasticsearch for MVP
+  # 2. JSONB columns — flexible storage for scraper metadata & notification filters
+  # 3. Better standards compliance & advanced indexing
+  # 4. Excellent Spring Data JPA support
+  postgres:
+    image: postgres:16-alpine
+    container_name: careerhub-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: careerhub
+      POSTGRES_USER: careerhub
+      POSTGRES_PASSWORD: careerhub_secret
+    ports:
+      - "5432:5432"
+    volumes:
+      # Named volume persists data across container restarts
+      - careerhub_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U careerhub -d careerhub"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ---- pgAdmin (Optional Database GUI) ----
+  # Access at http://localhost:5050
+  # Login: admin@careerhub.com / admin
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: careerhub-pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@careerhub.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  careerhub_pgdata:
+    driver: local
